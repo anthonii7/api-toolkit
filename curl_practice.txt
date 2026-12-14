@@ -1,0 +1,42 @@
+curl Practice - JSONPlaceholder
+================================
+Run each command in a terminal and write what you see under "Result".
+(If "python3" doesn't work on your computer, use "python".)
+
+
+1. GET all users (pretty-printed)
+---------------------------------
+curl -s https://jsonplaceholder.typicode.com/users | python3 -m json.tool
+
+Result:
+- How many users came back:
+- First user's name:
+
+
+2. GET user 3's todos (query parameter)
+---------------------------------------
+curl -s "https://jsonplaceholder.typicode.com/todos?userId=3" | python3 -m json.tool
+
+Result:
+- Number of todos returned:
+
+
+3. POST a new post
+------------------
+curl -X POST https://jsonplaceholder.typicode.com/posts \
+  -H "Content-Type: application/json" \
+  -d '{"title": "My curl post", "body": "Testing a POST from the terminal", "userId": 1}'
+
+Result:
+- Returned id:
+- Note: JSONPlaceholder only pretends to save this, so a GET for that id won't find it.
+
+
+4. Response headers for /posts/1
+--------------------------------
+curl -I https://jsonplaceholder.typicode.com/posts/1
+
+Result:
+- Status line:
+- Content-Type:
+- Caching headers (Cache-Control / ETag / Expires):
